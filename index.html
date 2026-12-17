@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/blog.css"> </head>
+</head>
 <body>
 
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -39,27 +39,70 @@
     <div id="navbar-container"></div>
 
     <main id="contenido">
+
+        <!-- Hero compacto: la portada es un manifiesto breve, no una pantalla
+             completa. El contenido real (aviso + lo último) empieza arriba. -->
         <section class="hero">
+            <svg class="hero-network" viewBox="0 0 560 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+                <g class="hn-lines">
+                    <line x1="120" y1="90" x2="240" y2="60"></line>
+                    <line x1="240" y1="60" x2="380" y2="110"></line>
+                    <line x1="380" y1="110" x2="470" y2="40"></line>
+                    <line x1="120" y1="90" x2="210" y2="190"></line>
+                    <line x1="210" y1="190" x2="330" y2="230"></line>
+                    <line x1="330" y1="230" x2="380" y2="110"></line>
+                    <line x1="330" y1="230" x2="460" y2="200"></line>
+                    <line x1="210" y1="190" x2="150" y2="350"></line>
+                    <line x1="150" y1="350" x2="300" y2="340"></line>
+                    <line x1="300" y1="340" x2="330" y2="230"></line>
+                    <line x1="300" y1="340" x2="430" y2="330"></line>
+                    <line x1="430" y1="330" x2="460" y2="200"></line>
+                    <line x1="80" y1="240" x2="120" y2="90"></line>
+                    <line x1="80" y1="240" x2="150" y2="350"></line>
+                </g>
+                <g class="hn-nodes">
+                    <circle cx="120" cy="90" r="3.5"></circle>
+                    <circle cx="240" cy="60" r="3"></circle>
+                    <circle cx="380" cy="110" r="4"></circle>
+                    <circle cx="470" cy="40" r="3"></circle>
+                    <circle cx="80" cy="240" r="3"></circle>
+                    <circle cx="210" cy="190" r="4"></circle>
+                    <circle cx="460" cy="200" r="3"></circle>
+                    <circle cx="150" cy="350" r="3"></circle>
+                    <circle cx="300" cy="340" r="4"></circle>
+                    <circle cx="430" cy="330" r="3"></circle>
+                    <circle class="hn-halo" cx="330" cy="230" r="16"></circle>
+                    <circle class="hn-node--live" cx="330" cy="230" r="5.5"></circle>
+                </g>
+            </svg>
+
             <div class="hero-content">
-                <h1>Innovación e Ingeniería <br><span class="highlight">PAISI UDH</span></h1>
-                <p>
-                    El punto de encuentro digital para estudiantes, docentes y egresados.
-                    Noticias, eventos y proyectos tecnológicos en un solo lugar.
+                <p class="hero-eyebrow">PAISI · Ingeniería de Sistemas e Informática · UDH</p>
+                <h1>Innovación e Ingeniería <span class="highlight">PAISI UDH</span></h1>
+                <p class="hero-sub">
+                    Noticias, avisos y eventos de la Facultad de Ingeniería de Sistemas e Informática
+                    de la Universidad de Huánuco, publicados por la propia facultad.
                 </p>
                 <div class="hero-buttons">
-                    <a href="/noticias" class="cta-button">Explorar Noticias</a>
-                    <a href="/eventos" class="cta-button secondary" style="background:transparent; border:1px solid #fff; margin-left:10px;">Ver Agenda</a>
+                    <a href="/noticias" class="cta-button">Explorar noticias</a>
+                    <a href="/eventos" class="cta-button secondary">Ver agenda</a>
                 </div>
             </div>
         </section>
 
-        <section class="latest-section">
-            <div class="container">
-                <h2 class="section-title" style="text-align:center; margin-bottom:10px; color:var(--rojo-texto);">Lo Último en la Facultad</h2>
-                <p style="text-align:center; color:var(--gris-texto); margin-bottom:40px; font-size:0.9rem;">La noticia y el evento más recientes</p>
+        <!-- Franja de aviso vigente. La escribe js/home-latest.js cuando hay uno;
+             sin aviso queda vacía y no ocupa espacio. -->
+        <div class="aviso-strip" id="aviso-strip" hidden></div>
 
-                <div class="latest-grid" id="latest-grid">
-                    <div style="color:#aaa; text-align:center; grid-column:1/-1;">Cargando...</div>
+        <section class="latest-section" id="ultimo">
+            <div class="container">
+                <div class="latest-head">
+                    <h2 class="section-title">Lo último en la facultad</h2>
+                    <p class="latest-sub">La noticia y el evento más recientes</p>
+                </div>
+
+                <div class="latest-grid" id="latest-grid" aria-busy="true">
+                    <p class="latest-status" role="status">Cargando lo último…</p>
                 </div>
 
                 <div class="latest-links">
@@ -72,19 +115,19 @@
         <section class="features">
             <div class="container">
                 <div class="features-grid">
-                    
-                    <a href="/noticias" class="feature-card" style="text-decoration:none; color:inherit;">
-                        <h3>📰 Actualidad Académica</h3>
+
+                    <a href="/noticias" class="feature-card feature-card--link">
+                        <h3><span aria-hidden="true">📰</span> Actualidad académica</h3>
                         <p>Entérate de los últimos congresos, hackathons y comunicados oficiales de la facultad.</p>
                     </a>
 
                     <div class="feature-card">
-                        <h3>🚌 Rastreo UDH</h3>
+                        <h3><span aria-hidden="true">🚌</span> Rastreo UDH</h3>
                         <p>Proyecto IoT en desarrollo para monitorear el transporte universitario en tiempo real.</p>
                     </div>
 
-                    <a href="/comunidad" class="feature-card" style="text-decoration:none; color:inherit; border: 1px solid #e63946;">
-                        <h3>🤝 Comunidad</h3>
+                    <a href="/comunidad" class="feature-card feature-card--link feature-card--destacado">
+                        <h3><span aria-hidden="true">🤝</span> Comunidad</h3>
                         <p>Tu espacio central de avisos, convocatorias y novedades</p>
                     </a>
 

@@ -12,6 +12,7 @@ desktop.ini
 
 # Identificador interno de herramientas (no forma parte del portal)
 .freebuff/
+.impeccable/
 
 # Entorno
 .env

@@ -58,6 +58,13 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Quien pide menos movimiento no quiere que la página se deslice sola. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 body {
     font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.65;

@@ -1,62 +1,488 @@
-/* --- 1. HERO SECTION (Fondo de Puntos) --- */
+/* ============================================================
+   HOME.CSS — Portada de Nexo Sistémico
+   Orden de lectura: hero → aviso vigente → lo último → accesos.
+   ============================================================ */
+
+/* --- 1. HERO ---
+   Compacto a propósito: la portada responde "qué está pasando" y no gasta
+   el primer viewport en un manifiesto. El motivo de nodos conectados
+   (Nexo) reemplaza la retícula de puntos sueltos. */
 .hero {
-    /* El truco del fondo Grid/Puntos */
-    background-color: #0d0d0d;
-    background-image: radial-gradient(#333 1px, transparent 1px);
-    background-size: 30px 30px;
-    
-    color: #ffffff;
-    padding: 100px 20px;
-    text-align: center;
-    min-height: 70vh; /* Ocupa buena parte de la pantalla */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    position: relative;
+    overflow: hidden;
+    /* Sin padding horizontal: lo aporta .hero-content (0 20px) para que el
+       texto del hero quede en la misma vertical que .container de abajo. */
+    padding: 72px 0 64px;
+    background-color: #0b0b0b;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.09) 1px, transparent 1.6px),
+        radial-gradient(ellipse at 85% 0%, rgba(227, 28, 37, 0.12), transparent 55%);
+    background-size: 28px 28px, 100% 100%;
+    border-bottom: 1px solid var(--border-1);
+}
+
+/* Red de nodos decorativa. Se desvanece antes de llegar al texto. */
+.hero-network {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(40vw, 560px);
+    height: 100%;
+    opacity: 0.55;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 45%, transparent 100%);
+}
+
+.hero-network .hn-lines {
+    stroke: rgba(255, 255, 255, 0.10);
+    stroke-width: 1;
+}
+
+/* Specificity: .hn-nodes circle = (0,2,1) gana sobre (0,2,0), así que los
+   modificadores deben ir con la clase del grupo o el halo y el nodo vivo
+   se quedan con el relleno blanco de base. */
+.hero-network .hn-nodes circle {
+    fill: rgba(255, 255, 255, 0.28);
+}
+
+.hero-network .hn-nodes .hn-node--live {
+    fill: var(--scarlet);
+}
+
+.hero-network .hn-nodes .hn-halo {
+    fill: none;
+    stroke: rgba(227, 28, 37, 0.35);
+    stroke-width: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero-eyebrow {
+    max-width: 760px;
+    margin-bottom: 18px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--rojo-texto);
 }
 
 .hero h1 {
-    font-size: 3.5rem;
-    line-height: 1.2;
-    margin-bottom: 20px;
+    max-width: 760px;
+    margin-bottom: 18px;
+    font-size: clamp(2rem, 1.35rem + 2.4vw, 3.4rem);
     font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
 }
 
-.hero .highlight {
-    color: var(--rojo-texto); /* Rojo FISI */
+.hero h1 .highlight {
+    white-space: nowrap;
 }
 
-.hero p {
-    font-size: 1.2rem;
-    color: #cccccc;
-    max-width: 700px;
-    margin: 0 auto 40px;
+.hero-sub {
+    max-width: 62ch;
+    margin-bottom: 32px;
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.15rem);
+    line-height: 1.6;
+    color: var(--text-2);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 6px;
     background-color: var(--rojo-btn);
-    color: white;
-    padding: 15px 30px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1.1rem;
-    transition: background 0.3s;
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+    transition: background-color var(--ease), border-color var(--ease), transform var(--ease);
 }
 
 .cta-button:hover {
     background-color: #c92a35;
 }
 
-/* --- 2. FEATURES (Actualidad, Rastreo, Comunidad) --- */
-.features {
-    background-color: #121212; /* Fondo apenas más claro que el negro */
-    padding: 60px 20px;
+.cta-button:active {
+    transform: translateY(1px);
 }
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
+.cta-button.secondary {
+    background-color: transparent;
+    border-color: var(--loafer);
+    color: var(--white);
+}
+
+.cta-button.secondary:hover {
+    background-color: rgba(227, 28, 37, 0.10);
+    border-color: var(--rojo-texto);
+}
+
+/* --- 2. AVISO VIGENTE ---
+   Franja opcional, escrita por js/home-latest.js. Sin aviso no ocupa espacio
+   (el atributo hidden la saca del flujo). */
+.aviso-strip {
+    background: linear-gradient(90deg, rgba(214, 40, 57, 0.16), rgba(214, 40, 57, 0.04));
+    border-bottom: 1px solid rgba(227, 28, 37, 0.35);
+}
+
+.aviso-strip[hidden] {
+    display: none;
+}
+
+.aviso-strip-inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding-block: 14px;
+}
+
+.aviso-strip-tag {
+    flex: none;
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 65, 73, 0.55);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rojo-texto);
+}
+
+.aviso-strip-texto {
+    flex: 1 1 260px;
+    min-width: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-2);
+    overflow-wrap: anywhere;
+}
+
+.aviso-strip-texto strong {
+    color: var(--white);
+}
+
+.aviso-strip-link {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--rojo-texto);
+}
+
+.aviso-strip-link:hover {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* --- 3. LO ÚLTIMO --- */
+/* Sin border-top: quien va encima (.hero y la franja de aviso) ya cierra con
+   su propio borde inferior; duplicarlo dejaba una línea de 2px. */
+.latest-section {
+    padding: 64px 0 72px;
+    background-color: #0d0d0d;
+}
+
+.latest-head {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.section-title {
+    margin-bottom: 8px;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    letter-spacing: -0.01em;
+    color: var(--white);
+}
+
+.latest-sub {
+    font-size: 0.9rem;
+    color: var(--gris-texto);
+}
+
+.latest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto 40px;
+}
+
+/* Una sola tarjeta: no deja un hueco que parezca un fallo de carga. */
+.latest-grid:has(> .latest-card:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+}
+
+.latest-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-2);
+    border: 1px solid var(--border-2);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color var(--ease), transform var(--ease), box-shadow var(--ease);
+}
+
+.latest-card:hover,
+.latest-card:focus-within {
+    border-color: rgba(227, 28, 37, 0.7);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(230, 57, 70, 0.12);
+}
+
+/* La tarjeta entera es clicable: la imagen y el título llevan al detalle,
+   no solo el enlace de 0.9rem. */
+.latest-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+
+.latest-card-badge,
+.latest-vigencia {
+    position: absolute;
+    top: 12px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.latest-card-badge {
+    left: 12px;
+}
+
+.latest-vigencia {
+    right: 12px;
+}
+
+.badge-noticia {
+    background: rgba(12, 12, 12, 0.82);
+    border: 1px solid #444;
+    color: var(--white);
+}
+
+.badge-evento {
+    background: rgba(12, 12, 12, 0.82);
+    /* 5.6:1 incluso si la portada que hay debajo es clara. */
+    border: 1px solid var(--scarlet);
+    color: #FF8A90;
+}
+
+.latest-vigencia.event-live {
+    background: var(--rojo-btn);
+    color: var(--white);
+}
+
+.latest-vigencia.event-soon {
+    /* Naranja con texto oscuro: 10:1 (el blanco sobre naranja no llega a AA). */
+    background: #FFB020;
+    color: #151515;
+}
+
+.latest-card:has(.latest-vigencia.event-live) {
+    border-color: rgba(227, 28, 37, 0.55);
+}
+
+.card-color-bar {
+    width: 100%;
+    height: 130px;
+    overflow: hidden;
+}
+
+.latest-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.latest-card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.latest-meta {
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--text-2);
+    overflow-wrap: anywhere;
+}
+
+.latest-card-body h3 {
+    margin-bottom: 10px;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: var(--white);
+    overflow-wrap: anywhere;
+}
+
+.latest-card-body p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-grow: 1;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #A8A8A8;
+}
+
+.latest-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--rojo-texto);
+    transition: color var(--ease);
+}
+
+.latest-link:hover {
+    color: #ff6b6b;
+}
+
+/* --- 4. ESTADOS DE CARGA, VACÍO Y ERROR --- */
+.latest-status {
+    grid-column: 1 / -1;
+    padding: 32px 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--gris-texto);
+}
+
+.latest-empty {
+    grid-column: 1 / -1;
+    padding: 44px 24px;
+    border: 1px dashed var(--border-2);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.015);
+    text-align: center;
+}
+
+.latest-empty-title {
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.latest-empty-text {
+    max-width: 46ch;
+    margin: 0 auto 20px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-2);
+}
+
+.latest-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.latest-empty-link,
+.latest-retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.latest-empty-link {
+    border: 1px solid var(--loafer);
+    color: var(--white);
+}
+
+.latest-empty-link:hover {
+    border-color: var(--rojo-texto);
+    color: var(--rojo-texto);
+}
+
+.latest-retry {
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: var(--rojo-btn);
+    color: var(--white);
+}
+
+.latest-retry:hover {
+    background: #c92a35;
+}
+
+.latest-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+.latest-links a {
+    font-size: 0.88rem;
+    color: var(--gris-texto);
+    transition: color var(--ease);
+}
+
+.latest-links a:hover {
+    color: var(--rojo-texto);
+}
+
+/* --- 5. ACCESOS (Actualidad, Rastreo, Comunidad) --- */
+/* padding horizontal 0: lo da .container por dentro, igual que en
+   .latest-section. Con 20px aquí los accesos quedaban 20px más adentro
+   que "Lo último". */
+.features {
+    padding: 60px 0;
+    background-color: #121212;
 }
 
 .features-grid {
@@ -66,11 +492,11 @@
 }
 
 .feature-card {
-    background: #1a1a1a; /* Tarjeta oscura */
-    border: 1px solid #333;
     padding: 30px;
+    border: 1px solid #333;
     border-radius: 10px;
-    transition: transform 0.3s, border-color 0.3s;
+    background: #1a1a1a;
+    transition: transform var(--ease), border-color var(--ease);
 }
 
 .feature-card:hover {
@@ -79,313 +505,200 @@
 }
 
 .feature-card h3 {
-    color: #fff;
     margin-bottom: 15px;
     font-size: 1.4rem;
+    color: var(--white);
 }
 
 .feature-card p {
-    color: #aaa;
     line-height: 1.6;
+    color: #aaa;
 }
 
-/* --- 3. ALIADOS ESTRATÉGICOS (Sección Nueva) --- */
-.aliados-section {
-    padding: 80px 20px;
-    background-color: #0d0d0d; /* Vuelve al negro profundo */
-    text-align: center;
-    border-top: 1px solid #222;
+/* La primera y la tercera son enlaces; sin esto el <a> hereda subrayado y
+   el color del navegador en vez del de la tarjeta. */
+.feature-card--link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
 }
 
-.section-title {
-    color: #fff;
-    font-size: 2rem;
-    margin-bottom: 50px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+.feature-card--link:hover {
+    color: inherit;
 }
 
-.aliados-grid {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.aliado-card {
-    background: #161616;
-    border: 1px solid #333;
-    padding: 25px 40px; /* Más compactas */
-    border-radius: 8px;
-    min-width: 200px;
-    transition: all 0.3s ease;
-}
-
-.aliado-card:hover {
-    border-color: #666;
-    background: #222;
-}
-
-.aliado-card h3 {
-    color: #fff;
-    font-size: 1.1rem;
-    margin-bottom: 5px;
-}
-
-.aliado-card p {
-    color: var(--gris-texto);
-    font-size: 0.85rem;
-    margin: 0;
+.feature-card--destacado {
+    border-color: #e63946;
 }
 
 /* ============================================================
-   RESPONSIVO - HOME
+   RESPONSIVO
    ============================================================ */
 
-/* TABLET (max 768px) */
-@media (max-width: 768px) {
+/* Sin red decorativa cuando competiría con el texto. */
+@media (max-width: 1100px) {
+    .hero-network {
+        display: none;
+    }
+}
 
-    /* Hero */
+/* Portátiles: hero y cabecera más cortos para que la primera tarjeta
+   entre en el viewport sin hacer scroll. */
+@media (max-width: 1200px) and (min-width: 769px) {
+
     .hero {
-        padding: 70px 20px;
-        min-height: 60vh;
+        padding: 52px 0 44px;
     }
 
     .hero h1 {
-        font-size: 2.2rem;
+        font-size: clamp(2rem, 1.2rem + 2.2vw, 2.9rem);
     }
 
-    .hero p {
-        font-size: 1rem;
+    .hero-sub {
+        margin-bottom: 26px;
     }
 
+    .latest-section {
+        padding: 48px 0 56px;
+    }
+
+    .latest-head {
+        margin-bottom: 24px;
+    }
+}
+
+/* TABLET / MÓVIL */
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 28px 0 24px;
+    }
+
+    .hero-eyebrow {
+        margin-bottom: 10px;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+    }
+
+    .hero h1 {
+        margin-bottom: 12px;
+        font-size: clamp(1.55rem, 1.3rem + 2vw, 2rem);
+        line-height: 1.12;
+    }
+
+    .hero-sub {
+        /* Sin recorte: la frase se lee entera aunque ocupe cuatro líneas. */
+        margin-bottom: 20px;
+        font-size: 0.92rem;
+    }
+
+    /* Dos columnas: los dos accesos caben en una fila y cada uno sigue
+       siendo un objetivo táctil de 44px. */
     .hero-buttons {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
     }
 
     .cta-button {
-        width: 100%;
-        max-width: 280px;
-        text-align: center;
-        /* Anular el margin-left inline del HTML */
-        margin-left: 0 !important;
+        padding: 10px 12px;
+        font-size: 0.92rem;
     }
 
-    /* Features */
-    .features-grid {
-        grid-template-columns: 1fr;
+    .aviso-strip-inner {
+        gap: 6px 12px;
+        padding-block: 10px;
     }
 
-    /* Aliados */
-    .section-title {
-        font-size: 1.5rem;
-        letter-spacing: 1px;
+    .aviso-strip-tag {
+        order: 1;
+        padding: 3px 8px;
+        font-size: 0.7rem;
     }
 
-    .aliados-grid {
-        gap: 15px;
+    .aviso-strip-texto {
+        order: 3;
+        flex: 1 1 100%;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.85rem;
     }
 
-    .aliado-card {
-        min-width: 140px;
-        padding: 20px 25px;
-    }
-}
-
-/* MÓVIL PEQUEÑO (max 480px) */
-@media (max-width: 480px) {
-
-    .hero h1 {
-        font-size: 1.8rem;
+    .aviso-strip-link {
+        order: 2;
+        min-height: 36px;
+        margin-left: auto;
+        font-size: 0.82rem;
     }
 
-    .hero p {
-        font-size: 0.95rem;
+    .latest-section {
+        padding: 32px 0 44px;
     }
 
-    .features {
-        padding: 40px 15px;
-    }
-
-    .feature-card {
-        padding: 20px;
-    }
-
-    .aliados-grid {
-        justify-content: center;
-    }
-
-    .aliado-card {
-        min-width: 45%;
-        padding: 15px;
-    }
-}
-
-/* Grid de noticias del home (clase) */
-.home-news-responsive-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 30px;
-}
-
-@media (max-width: 768px) {
-    .home-news-responsive-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ============================================================
-   SECCIÓN: LO ÚLTIMO EN LA FACULTAD (1 noticia + 1 evento)
-   ============================================================ */
-
-.latest-section {
-    padding: 70px 20px;
-    background-color: #0d0d0d;
-    border-top: 1px solid #1a1a1a;
-}
-
-.latest-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-    max-width: 900px;
-    margin: 0 auto 40px;
-}
-
-.latest-card {
-    background: #161616;
-    border: 1px solid #2a2a2a;
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.3s, transform 0.3s;
-    position: relative;
-}
-
-.latest-card:hover {
-    border-color: #e63946;
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(230,57,70,0.12);
-}
-
-.latest-card-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    font-size: 0.72rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    z-index: 1;
-}
-
-.badge-noticia {
-    background: rgba(255,255,255,0.1);
-    color: #fff;
-    border: 1px solid #444;
-}
-
-.badge-evento {
-    background: rgba(230,57,70,0.2);
-    /* Sobre el fondo translúcido del propio badge el rojo base se queda en
-       4.3:1; este tono (el mismo del hover) llega a 5.3:1. */
-    color: #FF6B70;
-    border: 1px solid #e63946;
-}
-
-.card-color-bar {
-    height: 130px;
-    width: 100%;
-    opacity: 0.8;
-    overflow: hidden;
-}
-
-/* Portada real en la tarjeta del Home */
-.latest-cover {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.latest-card-body {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-.latest-meta {
-    font-size: 0.78rem;
-    color: var(--gris-texto);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 8px;
-    display: block;
-}
-
-.latest-card-body h3 {
-    font-size: 1.15rem;
-    color: #fff;
-    margin-bottom: 10px;
-    line-height: 1.3;
-}
-
-.latest-card-body p {
-    font-size: 0.9rem;
-    color: #999;
-    line-height: 1.6;
-    flex-grow: 1;
-    margin-bottom: 18px;
-}
-
-.latest-link {
-    color: var(--rojo-texto);
-    font-weight: bold;
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: gap 0.2s;
-    display: inline-block;
-    margin-top: auto;
-}
-
-.latest-link:hover {
-    color: #ff6b6b;
-}
-
-.latest-links {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-}
-
-.latest-links a {
-    color: var(--gris-texto);
-    font-size: 0.88rem;
-    text-decoration: none;
-    transition: color 0.2s;
-}
-
-.latest-links a:hover {
-    color: var(--rojo-texto);
-}
-
-/* Responsivo */
-@media (max-width: 600px) {
-    .latest-grid {
-        grid-template-columns: 1fr;
+    .latest-head {
+        margin-bottom: 20px;
+        text-align: left;
     }
 
     .latest-links {
         flex-direction: column;
         align-items: center;
         gap: 12px;
+    }
+
+    .features {
+        padding: 40px 0;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MÓVIL PEQUEÑO */
+@media (max-width: 600px) {
+
+    .latest-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* En táctil el hover no existe: no dejamos la tarjeta "saltando". */
+    .latest-card:hover {
+        transform: none;
+    }
+
+    .card-color-bar {
+        height: 112px;
+    }
+
+    .latest-card-body {
+        padding: 18px;
+    }
+
+    .latest-empty {
+        padding: 32px 18px;
+    }
+
+    .feature-card {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .latest-card,
+    .cta-button,
+    .feature-card {
+        transition: none;
+    }
+
+    .latest-card:hover,
+    .latest-card:focus-within,
+    .feature-card:hover,
+    .cta-button:active {
+        transform: none;
     }
 }
